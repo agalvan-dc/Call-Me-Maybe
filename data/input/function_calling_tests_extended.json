@@ -1,0 +1,9 @@
+[
+  { "prompt": "What is the sum of 20 and 22?" },
+  { "prompt": "Multiply 7 by 8" },
+  { "prompt": "What is 12 times 9?" },
+  { "prompt": "Greet Gandalf" },
+  { "prompt": "Reverse the string 'OpenAI'" },
+  { "prompt": "What is the square root of 49?" },
+  { "prompt": "Replace all digits in 'abc123xyz' with X" }
+]

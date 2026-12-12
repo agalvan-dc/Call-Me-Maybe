@@ -1,0 +1,162 @@
+[
+  {
+    "name": "fn_add_numbers",
+    "description": "Add two numbers together and return their sum.",
+    "parameters": {
+      "a": { "type": "number" },
+      "b": { "type": "number" }
+    },
+    "returns": { "type": "number" }
+  },
+  {
+    "name": "fn_subtract_numbers",
+    "description": "Subtract the second number from the first and return the result.",
+    "parameters": {
+      "a": { "type": "number" },
+      "b": { "type": "number" }
+    },
+    "returns": { "type": "number" }
+  },
+  {
+    "name": "fn_multiply_numbers",
+    "description": "Multiply two numbers together and return the product.",
+    "parameters": {
+      "a": { "type": "number" },
+      "b": { "type": "number" }
+    },
+    "returns": { "type": "number" }
+  },
+  {
+    "name": "fn_divide_numbers",
+    "description": "Divide the first number by the second and return the quotient.",
+    "parameters": {
+      "a": { "type": "number" },
+      "b": { "type": "number" }
+    },
+    "returns": { "type": "number" }
+  },
+  {
+    "name": "fn_power",
+    "description": "Raise a base number to an exponent and return the result.",
+    "parameters": {
+      "base": { "type": "number" },
+      "exponent": { "type": "number" }
+    },
+    "returns": { "type": "number" }
+  },
+  {
+    "name": "fn_get_square_root",
+    "description": "Calculate the square root of a number.",
+    "parameters": {
+      "a": { "type": "number" }
+    },
+    "returns": { "type": "number" }
+  },
+  {
+    "name": "fn_greet",
+    "description": "Generate a greeting message for a person by name.",
+    "parameters": {
+      "name": { "type": "string" }
+    },
+    "returns": { "type": "string" }
+  },
+  {
+    "name": "fn_reverse_string",
+    "description": "Reverse a string and return the reversed result.",
+    "parameters": {
+      "s": { "type": "string" }
+    },
+    "returns": { "type": "string" }
+  },
+  {
+    "name": "fn_uppercase_string",
+    "description": "Convert a string to uppercase and return it.",
+    "parameters": {
+      "s": { "type": "string" }
+    },
+    "returns": { "type": "string" }
+  },
+  {
+    "name": "fn_concat_strings",
+    "description": "Concatenate two strings in order and return the result.",
+    "parameters": {
+      "first": { "type": "string" },
+      "second": { "type": "string" }
+    },
+    "returns": { "type": "string" }
+  },
+  {
+    "name": "fn_repeat_string",
+    "description": "Repeat a string a given number of times.",
+    "parameters": {
+      "text": { "type": "string" },
+      "times": { "type": "integer" }
+    },
+    "returns": { "type": "string" }
+  },
+  {
+    "name": "fn_substitute_string_with_regex",
+    "description": "Replace all occurrences matching a regex pattern in a string.",
+    "parameters": {
+      "source_string": { "type": "string" },
+      "regex": { "type": "string" },
+      "replacement": { "type": "string" }
+    },
+    "returns": { "type": "string" }
+  },
+  {
+    "name": "fn_is_even",
+    "description": "Check whether an integer is even.",
+    "parameters": {
+      "n": { "type": "integer" }
+    },
+    "returns": { "type": "boolean" }
+  },
+  {
+    "name": "fn_is_greater",
+    "description": "Check whether the first number is greater than the second.",
+    "parameters": {
+      "a": { "type": "number" },
+      "b": { "type": "number" }
+    },
+    "returns": { "type": "boolean" }
+  },
+  {
+    "name": "fn_clamp_number",
+    "description": "Clamp a number between a minimum and maximum value.",
+    "parameters": {
+      "value": { "type": "number" },
+      "min_value": { "type": "number" },
+      "max_value": { "type": "number" }
+    },
+    "returns": { "type": "number" }
+  },
+  {
+    "name": "fn_make_full_name",
+    "description": "Build a full name from first and last name.",
+    "parameters": {
+      "first_name": { "type": "string" },
+      "last_name": { "type": "string" }
+    },
+    "returns": { "type": "string" }
+  },
+  {
+    "name": "fn_format_user",
+    "description": "Format a user record with name, age, and active status.",
+    "parameters": {
+      "name": { "type": "string" },
+      "age": { "type": "integer" },
+      "active": { "type": "boolean" }
+    },
+    "returns": { "type": "string" }
+  },
+  {
+    "name": "fn_calculate_discount",
+    "description": "Calculate final price after applying a percentage discount to a price.",
+    "parameters": {
+      "price": { "type": "number" },
+      "discount_percent": { "type": "number" }
+    },
+    "returns": { "type": "number" }
+  }
+]

@@ -1,0 +1,8 @@
+[
+  { "prompt": "Replace all numbers in \"Hello 34 I'm 233 years old\" with NUMBERS" },
+  { "prompt": "Replace all vowels in 'Programming is fun' with asterisks" },
+  { "prompt": "Substitute the word 'cat' with 'dog' in 'The cat sat on the mat with another cat'" },
+  { "prompt": "Replace all digits in 'Room 101, floor 3' with '#'" },
+  { "prompt": "Substitute the word 'bug' with 'feature' in 'One bug, two bug, red bug, blue bug'" },
+  { "prompt": "In 'I have 2 cats and 3 dogs', replace every number with N" }
+]

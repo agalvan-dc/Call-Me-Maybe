@@ -1,0 +1,79 @@
+[
+  { "prompt": "What is the sum of 20 and 22?" },
+  { "prompt": "Add -15 and 7." },
+  { "prompt": "Can you add 0.75 and 2.25 for me?" },
+  { "prompt": "What is 1000000 plus 234567?" },
+  { "prompt": "Sum these two values: -99 and -1." },
+  { "prompt": "What is the result of 3.14159 plus 2.71828?" },
+
+  { "prompt": "Subtract 8 from 30." },
+  { "prompt": "What is 5 minus 12?" },
+  { "prompt": "Calculate 1000 - 0.001." },
+  { "prompt": "From -10 subtract -20." },
+
+  { "prompt": "Multiply 7 by 8." },
+  { "prompt": "What is the product of -6 and 9?" },
+  { "prompt": "Multiply 0.5 by 0.25." },
+  { "prompt": "Compute 12345 times 0." },
+
+  { "prompt": "Divide 144 by 12." },
+  { "prompt": "What is 7 divided by 2?" },
+  { "prompt": "Divide -81 by 9." },
+  { "prompt": "How much is 1 divided by 4?" },
+
+  { "prompt": "What is 2 to the power of 10?" },
+  { "prompt": "Raise 5 to the exponent 3." },
+  { "prompt": "Compute 9 raised to 0.5." },
+
+  { "prompt": "What is the square root of 256?" },
+  { "prompt": "Calculate sqrt of 2." },
+  { "prompt": "Get the square root of 0." },
+
+  { "prompt": "Greet Alice." },
+  { "prompt": "Please greet Bob Marley." },
+  { "prompt": "Say hello to María." },
+  { "prompt": "Greet the user named '42Student'." },
+
+  { "prompt": "Reverse the string 'stressed'." },
+  { "prompt": "Flip this text backwards: Hello, World!" },
+  { "prompt": "Reverse 'a-b_c 123'." },
+
+  { "prompt": "Convert 'hello world' to uppercase." },
+  { "prompt": "Make this uppercase: OpenAI gpt" },
+  { "prompt": "Uppercase the string 'MiXeD CaSe 123'." },
+
+  { "prompt": "Concatenate 'foo' and 'bar'." },
+  { "prompt": "Join 'Hello, ' with 'world!'." },
+  { "prompt": "Combine the strings '42' and 'Madrid'." },
+
+  { "prompt": "Repeat the string 'ha' 3 times." },
+  { "prompt": "Repeat '-' 10 times." },
+  { "prompt": "Repeat 'abc' zero times." },
+
+  { "prompt": "In the string 'foo bar foo', replace 'foo' with 'baz' using regex." },
+  { "prompt": "Use regex to replace digits with '#' in 'abc123def456'." },
+  { "prompt": "Replace all whitespace with '_' in 'hello world from 42' using a regex." },
+  { "prompt": "In 'cat, catalog, scatter', replace 'cat' with 'dog' by regex." },
+
+  { "prompt": "Is 42 even?" },
+  { "prompt": "Check if 17 is an even number." },
+  { "prompt": "Is 0 even?" },
+
+  { "prompt": "Is 10 greater than 3?" },
+  { "prompt": "Check whether -5 is greater than -2." },
+  { "prompt": "Is 3.5 greater than 3.5?" },
+
+  { "prompt": "Clamp 15 between 0 and 10." },
+  { "prompt": "Clamp -5 between -2 and 2." },
+  { "prompt": "Limit 3.7 to the range 1.5 to 9.9." },
+
+  { "prompt": "Make a full name from first name 'Ada' and last name 'Lovelace'." },
+  { "prompt": "Build full name for first='Linus' last='Torvalds'." },
+
+  { "prompt": "Format a user record for name Alice, age 30, active true." },
+  { "prompt": "Create user info: name Bob, age 17, active false." },
+
+  { "prompt": "Calculate the final price for a 200 item with a 15 percent discount." },
+  { "prompt": "Apply a 50% discount to a price of 99.99." },
+  { "prompt": "What is the final price if 1000 has a 0 percent discount?" }
+]

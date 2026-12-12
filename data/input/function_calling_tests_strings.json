@@ -1,0 +1,9 @@
+[
+  { "prompt": "Greet Alice" },
+  { "prompt": "Greet Bob" },
+  { "prompt": "Can you say hello to Shrek?" },
+  { "prompt": "Greet the user named Neo" },
+  { "prompt": "Reverse the string 'abcde'" },
+  { "prompt": "Reverse the string 'stressed'" },
+  { "prompt": "Reverse the string 'Call Me Maybe!'" }
+]

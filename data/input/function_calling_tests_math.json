@@ -1,0 +1,10 @@
+[
+  { "prompt": "What is the sum of 10 and 5?" },
+  { "prompt": "What is the sum of 100 and 250?" },
+  { "prompt": "Add -12 and 7" },
+  { "prompt": "What is the sum of 999999 and 1?" },
+  { "prompt": "What is the square root of 81?" },
+  { "prompt": "Calculate the square root of 144" },
+  { "prompt": "Compute sqrt of 256" },
+  { "prompt": "What is the square root of 2.25?" }
+]

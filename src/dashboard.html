@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call Me Maybe — Dashboard</title>
+  <style>
+    :root {
+      /* Dark slate / neutral (no blue tint) */
+      --bg:#0b0d10; --bg2:#121417; --panel:#181b20; --panel2:#1f2329;
+      --text:#e6e7e9; --muted:#9aa0a6; --line:#2d3238;
+      --accent:#d4d4d8; --accent2:#a1a1aa; --good:#86efac; --bad:#f87171; --warn:#fbbf24;
+      --shadow:0 8px 24px rgba(0,0,0,.35);
+    }
+    body[data-theme="paper"] {
+      --bg:#f4f7fb; --bg2:#eef3f9; --panel:#ffffff; --panel2:#f7fafc;
+      --text:#182235; --muted:#5f6f86; --line:#d7e2ef;
+      --accent:#0f766e; --accent2:#2563eb; --good:#16a34a; --bad:#dc2626; --warn:#d97706;
+      --shadow:0 6px 18px rgba(25,35,52,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}
+    header{padding:20px 24px;border-bottom:1px solid var(--line);background:var(--bg2);position:sticky;top:0;z-index:2}
+    .head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;max-width:1500px;margin:0 auto}
+    h1{margin:0;font-size:30px;line-height:1.1}
+    h1 span{color:var(--accent)}
+    .sub{margin-top:8px;color:var(--muted);max-width:900px;line-height:1.45}
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:700;cursor:pointer}
+    .wrap{max-width:1500px;margin:0 auto;padding:20px 24px 32px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+    .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+    .value{margin-top:8px;font-size:28px;font-weight:800}
+    .small{font-size:17px;font-weight:700;line-height:1.35;word-break:break-word}
+    .ok{color:var(--good)} .run{color:var(--warn)} .err{color:var(--bad)}
+
+    /* Layout A (lab): pipeline top, then two columns */
+    .main{display:grid;grid-template-columns:1.3fr .9fr;gap:14px;margin-top:14px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+    .panel h2{margin:0 0 14px;font-size:15px;color:var(--accent);text-transform:uppercase;letter-spacing:.7px}
+
+    /* Layout B (paper): different disposition */
+    body[data-theme="paper"] .main{grid-template-columns:1fr;gap:16px}
+    body[data-theme="paper"] .stats{grid-template-columns:repeat(2,1fr)}
+    body[data-theme="paper"] .pipeline{grid-template-columns:1fr}
+    body[data-theme="paper"] .flowline{display:none}
+
+    .pipeline{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;gap:10px;align-items:stretch}
+    .step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:150px}
+    .step .n{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);border:1px solid var(--line);padding:3px 8px;border-radius:999px;margin-bottom:8px}
+    .step h3{margin:0 0 8px;font-size:16px}
+    .step p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+    .flowline{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:28px;font-weight:800}
+    .box{margin-top:10px;padding:10px;border-radius:10px;background:rgba(0,0,0,.12);border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+    body[data-theme="paper"] .box{background:#f3f7fb}
+
+    .maskwrap{margin-top:12px}
+    .maskbar{height:20px;border-radius:999px;overflow:hidden;border:1px solid var(--line);display:flex;background:#111315}
+    body[data-theme="paper"] .maskbar{background:#edf2f7}
+    .valid{background:linear-gradient(90deg,#22c55e,#86efac);height:100%}
+    .blocked{background:linear-gradient(90deg,#ef4444,#fb7185);height:100%}
+    .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+    .dot{width:11px;height:11px;border-radius:999px;display:inline-block;margin-right:6px;vertical-align:middle}
+
+    .statusgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .mini{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+    .mini .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+    .mini .v{margin-top:8px;font-size:18px;font-weight:700;word-break:break-word}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+    .tokens{display:flex;flex-wrap:wrap;gap:8px;min-height:70px}
+    .tok{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+    .tok.name{border-color:#a1a1aa}
+    .tok.number{border-color:#4ade80}
+    .tok.string{border-color:#fbbf24}
+    .tok.bool{border-color:#c084fc}
+    .tok .meta{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(212,212,216,.10);border:1px solid var(--line);color:var(--accent);font-weight:700}
+    body[data-theme="paper"] .pill{background:#eef7f6}
+    .empty{color:var(--muted);padding:10px 0}
+
+    @media (max-width:1100px){
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .main{grid-template-columns:1fr}
+      .pipeline{grid-template-columns:1fr}
+      .flowline{display:none}
+      .statusgrid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body data-theme="lab">
+  <header>
+    <div class="head">
+      <div>
+        <h1>Call Me <span>Maybe</span></h1>
+        <div class="sub">Visualización clara del <strong>constrained decoding</strong>: el modelo propone tokens, el motor bloquea los inválidos y solo se elige un token válido. Así se construye el JSON y también el resultado final.</div>
+      </div>
+      <button id="themeToggle" class="btn">Cambiar tema / disposición</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="card"><div class="label">Estado</div><div id="status" class="value run">Iniciando</div></div>
+      <div class="card"><div class="label">Modelo</div><div id="model" class="value small">-</div></div>
+      <div class="card"><div class="label">Progreso</div><div id="progress" class="value">0 / 0</div></div>
+      <div class="card"><div class="label">Tokens generados</div><div id="tokenCount" class="value">0</div></div>
+    </div>
+
+    <div class="panel" id="modelsPanel" style="margin-top:14px;display:none">
+      <h2>Modelos en paralelo</h2>
+      <div id="modelButtons" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"></div>
+      <div id="modelsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px"></div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h2>Cómo funciona el constrained decoding (en vivo)</h2>
+      <div class="pipeline">
+        <div class="step">
+          <div class="n">PASO 1</div>
+          <h3>Prompt + contexto</h3>
+          <p>El modelo recibe el prompt y las funciones disponibles.</p>
+          <div id="p_prompt" class="box">-</div>
+        </div>
+        <div class="flowline">→</div>
+        <div class="step">
+          <div class="n">PASO 2</div>
+          <h3>El modelo propone</h3>
+          <p>Calcula logits para el siguiente token (muchas opciones posibles).</p>
+          <div id="p_logits" class="box">Esperando logits...</div>
+        </div>
+        <div class="flowline">→</div>
+        <div class="step">
+          <div class="n">PASO 3</div>
+          <h3>La máscara filtra</h3>
+          <p>Se bloquean tokens que romperían JSON/schema.</p>
+          <div class="maskwrap">
+            <div class="maskbar">
+              <div id="maskValid" class="valid" style="width:0%"></div>
+              <div id="maskBlocked" class="blocked" style="width:0%"></div>
+            </div>
+            <div class="legend">
+              <span><span class="dot" style="background:#4ade80"></span><span id="validCount">0 válidos</span></span>
+              <span><span class="dot" style="background:#fb7185"></span><span id="blockedCount">0 bloqueados</span></span>
+              <span id="totalCount">de 0</span>
+            </div>
+          </div>
+        </div>
+        <div class="flowline">→</div>
+        <div class="step">
+          <div class="n">PASO 4</div>
+          <h3>Token elegido + salida</h3>
+          <p>Se elige el mejor token válido y se construye la llamada.</p>
+          <div id="p_choice" class="box">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="panel">
+        <h2>Estado actual de la generación</h2>
+        <div class="statusgrid">
+          <div class="mini">
+            <div class="k">Prompt actual</div>
+            <div id="currentPrompt" class="v">Esperando...</div>
+          </div>
+          <div class="mini">
+            <div class="k">Qué se está generando ahora</div>
+            <div id="currentStage" class="v">-</div>
+          </div>
+          <div class="mini">
+            <div class="k">Función elegida</div>
+            <div id="currentFn" class="v"><span class="pill">-</span></div>
+          </div>
+          <div class="mini">
+            <div class="k">Respuesta / resultado ejecutado</div>
+            <div id="currentResult" class="v mono">-</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="label">Últimos tokens elegidos</div>
+          <div id="tokens" class="tokens" style="margin-top:10px"><div class="empty">Sin tokens todavía.</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Salida JSON actual</h2>
+        <div class="mini">
+          <div class="k">Objeto generado</div>
+          <div id="jsonPreview" class="box" style="min-height:180px">-</div>
+        </div>
+        <div class="mini" style="margin-top:12px">
+          <div class="k">Regla aplicada ahora</div>
+          <div id="ruleNow" class="v small">Esperando inicio...</div>
+          <div id="ruleWhy" class="sub" style="margin-top:8px;color:var(--muted);font-size:13px;line-height:1.45"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h2>Resultados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Prompt</th>
+            <th>Función</th>
+            <th>Parámetros</th>
+            <th>Resultado (respuesta)</th>
+          </tr>
+        </thead>
+        <tbody id="results">
+          <tr><td colspan="5" class="empty">Sin resultados todavía.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const esc = (s) => String(s ?? '')
+      .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+    function stageName(label) {
+      if (label === 'name') return 'Nombre de función (solo nombres válidos)';
+      if (label === 'number') return 'Número (solo formato JSON numérico válido)';
+      if (label === 'string') return 'String (contenido de texto JSON válido)';
+      if (label === 'bool') return 'Booleano (true / false)';
+      return 'Esperando...';
+    }
+
+    function ruleText(label) {
+      if (label === 'name') return 'La máscara solo permite tokens que siguen formando un nombre de función existente.';
+      if (label === 'number') return 'La máscara bloquea tokens que romperían el número JSON (ej: letras o formato inválido).';
+      if (label === 'string') return 'La máscara bloquea caracteres inválidos en JSON string y controla el cierre de comillas.';
+      if (label === 'bool') return 'La máscara solo permite continuar "true" o "false".';
+      return 'El motor aplica la gramática JSON + el schema de la función.';
+    }
+
+    async function selectModel(model) {
+      try {
+        await fetch('/select', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({model})
+        });
+      } catch (e) {}
+    }
+
+    function render(state) {
+      const status = state.status || '-';
+      const statusEl = document.getElementById('status');
+      statusEl.textContent = status;
+      statusEl.className = 'value ' + (status === 'Completado' ? 'ok' : status === 'Error' ? 'err' : 'run');
+
+      document.getElementById('model').textContent = state.model || '-';
+      document.getElementById('progress').textContent = `${state.done || 0} / ${state.total || 0}`;
+      document.getElementById('tokenCount').textContent = state.token_count || 0;
+
+      const models = state.models || {};
+      const names = Object.keys(models);
+      const panel = document.getElementById('modelsPanel');
+      if (names.length > 1) {
+        panel.style.display = 'block';
+        const selected = state.selected_model || state.model || names[0];
+        document.getElementById('modelButtons').innerHTML = names.map(name => {
+          const m = models[name] || {};
+          const active = name === selected;
+          return `<button class="btn" data-model="${esc(name)}" style="${active ? 'border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;' : ''}">${esc(name)} <span style="color:var(--muted)">(${esc(m.status || '-')})</span></button>`;
+        }).join('');
+        document.getElementById('modelButtons').querySelectorAll('button[data-model]').forEach(btn => {
+          btn.onclick = () => selectModel(btn.getAttribute('data-model'));
+        });
+        document.getElementById('modelsGrid').innerHTML = names.map(name => {
+          const m = models[name] || {};
+          const last = (m.results || []).slice(-1)[0];
+          return `
+            <div class="mini">
+              <div class="k">${esc(name)}</div>
+              <div class="v" style="font-size:14px;margin-top:6px">Estado: <span class="${m.status==='Completado'?'ok':m.status==='Error'?'err':'run'}">${esc(m.status || '-')}</span></div>
+              <div style="margin-top:8px;color:var(--muted);font-size:13px">Progreso: ${esc(m.done || 0)} / ${esc(m.total || 0)} · Tokens: ${esc(m.token_count || 0)}</div>
+              <div style="margin-top:8px;font-size:13px">Última: <span class="mono">${esc(last ? (last.name + '(' + JSON.stringify(last.parameters) + ')') : '-')}</span></div>
+              <div style="margin-top:6px;font-size:13px">Resultado: <span class="mono">${esc(last ? JSON.stringify(last.result) : '-')}</span></div>
+            </div>`;
+        }).join('');
+      } else {
+        panel.style.display = 'none';
+      }
+
+      const prompt = state.current_prompt || 'Esperando...';
+      document.getElementById('currentPrompt').textContent = prompt;
+      document.getElementById('p_prompt').textContent = prompt;
+
+      const label = state.last_label || '';
+      document.getElementById('currentStage').textContent = stageName(label);
+      document.getElementById('ruleNow').textContent = stageName(label);
+      document.getElementById('ruleWhy').textContent = ruleText(label);
+
+      document.getElementById('currentFn').innerHTML = `<span class="pill">${esc(state.current_function || '-')}</span>`;
+
+      const mask = state.last_mask || {excluded: 0, total: 0};
+      const total = mask.total || 0;
+      const blocked = mask.excluded || 0;
+      const valid = Math.max(0, total - blocked);
+      const validPct = total ? (valid / total) * 100 : 0;
+      const blockedPct = total ? (blocked / total) * 100 : 0;
+      document.getElementById('maskValid').style.width = validPct + '%';
+      document.getElementById('maskBlocked').style.width = blockedPct + '%';
+      document.getElementById('validCount').textContent = `${valid} válidos`;
+      document.getElementById('blockedCount').textContent = `${blocked} bloqueados`;
+      document.getElementById('totalCount').textContent = `de ${total}`;
+
+      document.getElementById('p_logits').textContent =
+        total ? `El modelo puntúa ${total} tokens posibles.\nLa gramática decide cuáles son válidos ahora.` : 'Esperando logits...';
+
+      const chosen = state.last_token || '-';
+      document.getElementById('p_choice').textContent =
+        `Tipo: ${label || '-'}\nToken elegido: ${chosen}\nVálidos: ${valid} | Bloqueados: ${blocked}`;
+
+      const tokens = (state.tokens || []).slice(-40);
+      document.getElementById('tokens').innerHTML = tokens.length ? tokens.map(t =>
+        `<div class="tok ${esc(t.label)}"><div>${esc(t.chosen)}</div><span class="meta">${esc(t.label)} · ${esc(t.excluded)} bloqueados</span></div>`
+      ).join('') : '<div class="empty">Sin tokens todavía.</div>';
+
+      const results = state.results || [];
+      const last = results.length ? results[results.length - 1] : null;
+      const preview = last ? {
+        prompt: last.prompt,
+        name: last.name,
+        parameters: last.parameters,
+        result: last.result
+      } : null;
+      document.getElementById('jsonPreview').textContent = preview ? JSON.stringify(preview, null, 2) : '-';
+      document.getElementById('currentResult').textContent = last ? JSON.stringify(last.result) : '-';
+
+      document.getElementById('results').innerHTML = results.length ? results.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${esc(r.prompt)}</td>
+          <td><span class="pill">${esc(r.name)}</span></td>
+          <td class="mono">${esc(JSON.stringify(r.parameters))}</td>
+          <td class="mono">${esc(JSON.stringify(r.result))}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" class="empty">Sin resultados todavía.</td></tr>';
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const body = document.body;
+      body.setAttribute('data-theme', body.getAttribute('data-theme') === 'paper' ? 'lab' : 'paper');
+    });
+
+    async function poll() {
+      try {
+        const res = await fetch('/state', {cache: 'no-store'});
+        render(await res.json());
+      } catch (e) {
+        const el = document.getElementById('status');
+        el.textContent = 'Sin conexión';
+        el.className = 'value err';
+      }
+    }
+    poll();
+    setInterval(poll, 500);
+  </script>
+</body>
+</html>
