@@ -1,4 +1,7 @@
-<pre>   ██████╗ █████╗ ██╗     ██╗         ███╗   ███╗███████╗    ███╗   ███╗ █████╗ ██╗   ██╗██████╗ ███████╗
+<div align="center">
+
+<pre>
+   ██████╗ █████╗ ██╗     ██╗         ███╗   ███╗███████╗    ███╗   ███╗ █████╗ ██╗   ██╗██████╗ ███████╗
   ██╔════╝██╔══██╗██║     ██║         ████╗ ████║██╔════╝    ████╗ ████║██╔══██╗╚██╗ ██╔╝██╔══██╗██╔════╝
   ██║     ███████║██║     ██║         ██╔████╔██║█████╗      ██╔████╔██║███████║ ╚████╔╝ ██████╔╝█████╗
   ██║     ██╔══██║██║     ██║         ██║╚██╔╝██║██╔══╝      ██║╚██╔╝██║██╔══██║  ╚██╔╝  ██╔══██╗██╔══╝
@@ -6,15 +9,68 @@
    ╚═════╝╚═╝  ╚═╝╚══════╝╚══════╝    ╚═╝     ╚═╝╚══════╝    ╚═╝     ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═════╝ ╚══════╝
 </pre>
 
-## Ejecutar
+**constrained decoding** · **function calling** · **logits masking** · **JSON schema** · **Pydantic validation** · **small language models**
 
-```bash
-make run
+![Python](https://img.shields.io/badge/language-Python-3776AB?style=flat-square)
+![Model](https://img.shields.io/badge/default%20model-Qwen%2FQwen3--0.6B-blueviolet?style=flat-square)
+![Validation](https://img.shields.io/badge/validation-Pydantic-e92063?style=flat-square)
+![Docker](https://img.shields.io/badge/run-Docker%20%2B%20Make-2496ED?style=flat-square)
+![42](https://img.shields.io/badge/42-Call%20Me%20Maybe-000000?style=flat-square)
+
+> Turn natural-language prompts into **valid JSON function calls** from a **small language model** — not by hoping it formats correctly, but by **constraining every generated token**.
+
+</div>
+
+## Table of Contents
+
+- [Description](#description)
+- [How It Works](#how-it-works)
+- [Usage](#usage)
+- [Parallel Multi-Model Runs](#parallel-multi-model-runs)
+- [Output](#output)
+- [Project Layout](#project-layout)
+- [Testing](#testing)
+- [Documentation](#documentation)
+- [Resources](#resources)
+- [AI Usage](#ai-usage)
+
+## Description
+
+**Call Me Maybe** is a **function-calling** engine built on **constrained decoding**. Given a set of **function definitions** (name, description and typed parameters) and a list of natural-language **prompts**, it produces one structured **JSON function call** per prompt: which function to invoke, and with what arguments.
+
+Small models (the default here is **`Qwen/Qwen3-0.6B`**) are notoriously unreliable at emitting strict JSON: a missing quote or an invented parameter name breaks the whole output. Instead of generating freely and parsing afterwards, this project intervenes **during generation**: at each step it looks at the model's **logits**, computes the set of tokens that keep the output compatible with the **JSON structure and the function schema**, masks out everything else, and only then picks the next token. The result is valid by construction.
+
+Inputs are validated up front with **Pydantic**, the model is accessed through the public API of the bundled **`llm_sdk`**, and results are written to JSON and shown live in a small **dashboard**.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A[functions_definition.json<br/>+ prompts] --> B[Pydantic<br/>validation]
+    B --> C[Model<br/>logits]
+    C --> D[Token mask<br/>JSON / schema grammar]
+    D --> E[Pick a valid token]
+    E --> F{call complete?}
+    F -- no --> C
+    F -- yes --> G[function_calls.json<br/>+ dashboard]
 ```
 
-`make run` levanta el contenedor y el dashboard en `http://localhost:8000` (abre el navegador automáticamente con `open_dashboard.sh`).
+Step by step:
 
-Ejemplos rápidos:
+1. **Load and validate** the input JSON files (`functions_definition` + prompts) with **Pydantic**.
+2. **Load the model** (`Qwen/Qwen3-0.6B` by default) through the public `llm_sdk` API.
+3. For each prompt, generate **token by token**: get the logits, compute the mask of **valid tokens** (JSON/schema), choose a valid token, repeat.
+4. **Save** the output to `data/output/function_calls.json` and display it in the dashboard.
+
+## Usage
+
+Everything runs through the **Makefile**; `make run` starts the container and the dashboard at `http://localhost:8000`, opening the browser automatically via `open_dashboard.sh`:
+
+```console
+$ make run
+```
+
+Ready-made example sets:
 
 ```bash
 make run-math
@@ -24,63 +80,79 @@ make run-hard
 make run-models MODELS="Qwen/Qwen3-0.6B,Qwen/Qwen2.5-0.5B-Instruct"
 ```
 
-Pasar argumentos manuales:
+Pass arguments manually:
 
 ```bash
 make run ARGS="--input data/input/function_calling_tests_basic.json --functions_definition data/input/functions_definition.json"
 ```
 
-Ver todas las opciones:
+See every available option:
 
 ```bash
 make help
 ```
 
-## Paralelismo (multi-modelo)
+## Parallel Multi-Model Runs
 
-Cuando pasas varios modelos (`--models`), el proyecto puede ejecutarlos en **hilos paralelos** (un hilo por modelo), guardar un JSON por modelo y generar `data/output/model_comparison.json` con comparación por prompt.
+Passing several models with `--models` can execute them in **parallel threads** (one thread per model), saving one JSON per model plus a per-prompt comparison in `data/output/model_comparison.json`:
 
 ```bash
 make run ARGS="--models Qwen/Qwen3-0.6B,Qwen/Qwen2.5-0.5B-Instruct --parallel"
 ```
 
-## Cómo funciona (resumen)
+## Output
 
-1. Se cargan y validan los JSON de entrada (`functions_definition` + prompts) con `pydantic`.
-2. Se carga el modelo (`Qwen/Qwen3-0.6B` por defecto) con la API pública de `llm_sdk`.
-3. Para cada prompt, el engine genera token a token:
-   - obtiene logits del modelo,
-   - calcula una máscara de tokens válidos (JSON/schema),
-   - elige un token válido y repite.
-4. Se guarda la salida en `data/output/function_calls.json`.
+Each entry in `data/output/function_calls.json` contains:
 
-```text
-Prompt + schema
-      |
-      v
-+-------------------+     +---------------------+     +-------------------+
-| Modelo (logits)   | --> | Máscara/gramática   | --> | Token válido      |
-+-------------------+     +---------------------+     +---------+---------+
-                                                                 |
-                                         +-----------------------+
-                                         |
-                                         v
-                               JSON válido (function call)
-```
+| Field | Meaning |
+|---|---|
+| `prompt` | The original natural-language prompt |
+| `name` | The selected function name |
+| `parameters` | The extracted arguments, typed per the function definition |
+| `result` | The executed result of the function call |
 
-## Documentación
+The GUI dashboard shows the same result live while generation runs.
 
-La documentación detallada está en [`docs/`](docs/README.md):
+## Project Layout
 
-- [`docs/overview.md`](docs/overview.md)
-- [`docs/architecture.md`](docs/architecture.md)
-- [`docs/constrained-decoding.md`](docs/constrained-decoding.md)
-- [`docs/gui.md`](docs/gui.md)
-- [`docs/data-and-cli.md`](docs/data-and-cli.md)
-- [`docs/development.md`](docs/development.md)
-- [`docs/improvements.md`](docs/improvements.md) (7 recomendaciones implementadas)
+| Path | Contents |
+|---|---|
+| `call-me-maybe.py` | Entry point |
+| `src/` | Engine source code |
+| `llm_sdk/` | Model access layer (public API used by the engine) |
+| `data/` | Input definitions/prompts and generated output |
+| `docs/` | Detailed documentation (see below) |
+| `tests/` | Test suite |
+| `Makefile` | Run targets (`make run`, `make help`, …) |
+| `Dockerfile` | Container image for the run environment |
+| `pyproject.toml`, `uv.lock` | Project metadata and locked dependencies |
+| `open_dashboard.sh` | Opens the dashboard in the browser |
 
-## Notas
+## Testing
 
-- La salida incluye `prompt`, `name`, `parameters` y además `result` (resultado ejecutado de la function call).
-- La GUI muestra el mismo resultado en vivo para visualizar la respuesta.
+The repository includes a `tests/` directory. Example workloads double as end-to-end checks — `make run-math`, `make run-strings`, `make run-regex` and `make run-hard` exercise arithmetic, string, regex and harder prompts respectively. See [`docs/development.md`](docs/development.md) for the development workflow.
+
+## Documentation
+
+Detailed documentation lives in [`docs/`](docs/README.md):
+
+- [`docs/overview.md`](docs/overview.md) — project overview
+- [`docs/architecture.md`](docs/architecture.md) — architecture
+- [`docs/constrained-decoding.md`](docs/constrained-decoding.md) — how the token masking works
+- [`docs/gui.md`](docs/gui.md) — the dashboard
+- [`docs/data-and-cli.md`](docs/data-and-cli.md) — data formats and CLI options
+- [`docs/development.md`](docs/development.md) — development guide
+- [`docs/improvements.md`](docs/improvements.md) — 7 implemented improvement recommendations
+
+## Resources
+
+- [`docs/constrained-decoding.md`](docs/constrained-decoding.md) — the decoding approach used in this project
+- [Pydantic documentation](https://docs.pydantic.dev/latest/) — input validation
+- [Qwen3-0.6B on Hugging Face](https://huggingface.co/Qwen/Qwen3-0.6B) — the default model
+- [JSON Schema](https://json-schema.org/) — schema concepts behind the token mask
+
+## AI Usage
+
+AI assistance was used to help draft and structure this README (including translating it from Spanish).
+
+*This project has been created as part of the 42 curriculum by agalvan-.*
