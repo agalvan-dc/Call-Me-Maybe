@@ -21,7 +21,7 @@ call-me/
 │   ├── bpe_tokenizer.py     # Tokenizador BPE local (encode/decode)
 │   ├── display.py           # Visualización terminal + eventos
 │   ├── dashboard.py         # Servidor HTTP + estado para GUI
-│   ├── dashboard.html       # Interfaz web (dashboard)
+│   ├── dashboard.html       # Interfaz web (dashboard, un solo archivo sin dependencias)
 │   └── executor.py          # Ejecuta la function call (para mostrar resultado)
 ├── llm_sdk/                 # SDK provisto por el subject
 └── tests/                   # Tests con pytest
@@ -38,8 +38,8 @@ call-me/
 | `src/grammar.py` | Ayuda a decidir si un token/parcial es válido (JSON/num/bool/string) |
 | `src/bpe_tokenizer.py` | Implementa BPE local (vocab + merges) para `encode/decode` |
 | `src/display.py` | Imprime pasos en terminal y emite eventos a la GUI |
-| `src/dashboard.py` | Guarda estado compartido y sirve `/` + `/state` |
-| `src/dashboard.html` | Renderiza el estado en vivo (pipeline, máscara, tokens, resultados) |
+| `src/dashboard.py` | Guarda estado compartido y sirve `/`, `/state` (polling cada 500 ms) y `/select` (multi-modelo) |
+| `src/dashboard.html` | Dashboard autocontenido (paleta ámbar/coral sobre grafito, tema paper): explicación en lenguaje llano de tokens válidos ✓ / inválidos ✕ y estado en vivo (pipeline, máscara, tokens, resultados) |
 | `src/executor.py` | Calcula un resultado real de la llamada (ej. suma) para visualizar respuesta |
 | `src/__main__.py` | Conecta todo: CLI, GUI, modelos, ejecución, resumen |
 
