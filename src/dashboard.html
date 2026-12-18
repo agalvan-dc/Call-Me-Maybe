@@ -13,20 +13,20 @@
      POST /select {model} for the multi-model switcher.
      ============================================================ */
   :root{
-    --bg:#070a12; --bg2:#0b101e; --panel:rgba(17,24,39,.78); --panel2:rgba(30,41,59,.72);
-    --text:#e8edf7; --muted:#9fb0c9; --faint:#64748f; --line:rgba(148,184,255,.16);
-    --cyan:#22d3ee; --blue:#60a5fa; --violet:#a78bfa; --pink:#f472b6;
-    --green:#34d399; --amber:#fbbf24; --red:#fb7185;
+    --bg:#171210; --bg2:#201713; --panel:rgba(43,32,25,.82); --panel2:rgba(62,45,34,.72);
+    --text:#fff3e2; --muted:#d8bfa5; --faint:#a98a6f; --line:rgba(255,183,120,.20); --valid:#2ee6a8; --invalid:#ff4d5e;
+    --cyan:#ffb454; --blue:#ff7a59; --violet:#ff9e7d; --pink:#ff5d73;
+    --green:#2ee6a8; --amber:#ffc857; --red:#ff4d5e;
     --grad:linear-gradient(92deg,var(--cyan),var(--blue) 38%,var(--violet) 72%,var(--pink));
     --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
     --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
   body[data-theme="paper"]{
-    --bg:#eef2f8; --bg2:#e3ebf6; --panel:rgba(255,255,255,.88); --panel2:rgba(241,246,252,.9);
-    --text:#16233c; --muted:#4d617e; --faint:#7c8fa9; --line:rgba(37,72,130,.16);
-    --cyan:#0891b2; --blue:#2563eb; --violet:#7c3aed; --pink:#db2777;
-    --green:#059669; --amber:#d97706; --red:#e11d48;
+    --bg:#fff6ea; --bg2:#f7e6cf; --panel:rgba(255,252,246,.92); --panel2:rgba(255,238,218,.92);
+    --text:#332016; --muted:#6f4c33; --faint:#9a7557; --line:rgba(146,84,36,.22); --valid:#047857; --invalid:#dc2626;
+    --cyan:#b45309; --blue:#ea580c; --violet:#c2410c; --pink:#be123c;
+    --green:#047857; --amber:#b45309; --red:#dc2626;
     --shadow:0 14px 36px rgba(30,55,95,.13);
   }
   *{box-sizing:border-box}
@@ -34,19 +34,19 @@
   body{
     margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);
     background-image:
-      radial-gradient(900px 480px at 12% -8%,rgba(34,211,238,.16),transparent 60%),
-      radial-gradient(820px 460px at 88% -4%,rgba(167,139,250,.17),transparent 60%),
-      radial-gradient(700px 520px at 55% 112%,rgba(244,114,182,.10),transparent 62%),
+      radial-gradient(900px 480px at 12% -8%,rgba(255,180,84,.20),transparent 60%),
+      radial-gradient(820px 460px at 88% -4%,rgba(255,122,89,.18),transparent 60%),
+      radial-gradient(700px 520px at 55% 112%,rgba(46,230,168,.08),transparent 62%),
       linear-gradient(180deg,var(--bg),var(--bg2));
     background-attachment:fixed;min-height:100vh;
   }
   body[data-theme="paper"]{
     background-image:
-      radial-gradient(900px 480px at 12% -8%,rgba(8,145,178,.14),transparent 60%),
-      radial-gradient(820px 460px at 88% -4%,rgba(124,58,237,.12),transparent 60%),
+      radial-gradient(900px 480px at 12% -8%,rgba(217,119,6,.16),transparent 60%),
+      radial-gradient(820px 460px at 88% -4%,rgba(234,88,12,.12),transparent 60%),
       linear-gradient(180deg,var(--bg),var(--bg2));
   }
-  ::selection{background:rgba(96,165,250,.4)}
+  ::selection{background:rgba(255,180,84,.45)}
   :focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
   .skip{position:absolute;left:-9999px;top:0;background:var(--panel);color:var(--text);padding:10px 16px;z-index:50}
   .skip:focus{left:12px;top:12px}
@@ -57,7 +57,7 @@
   .head{max-width:1500px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
   .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
   .logo-mark{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;
-    font-family:var(--mono);font-weight:800;color:#06121f;font-size:18px;box-shadow:0 8px 22px rgba(96,165,250,.35)}
+    font-family:var(--mono);font-weight:800;color:#2a1608;font-size:18px;box-shadow:0 8px 22px rgba(255,122,89,.35)}
   .logo b{font-size:18px;letter-spacing:.2px}
   .logo small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
   nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
@@ -66,14 +66,14 @@
   .btn{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
     color:var(--text);font-weight:700;cursor:pointer;font-family:var(--sans);font-size:13px;
     transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-  .btn:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 8px 22px rgba(34,211,238,.18)}
+  .btn:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 8px 22px rgba(255,180,84,.22)}
 
   .hero{max-width:1500px;margin:0 auto;padding:52px 24px 8px;text-align:center}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
     letter-spacing:2px;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line);
     padding:7px 14px;border-radius:999px;background:var(--panel)}
   .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,168,.55)}70%{box-shadow:0 0 0 9px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
   h1{margin:20px 0 6px;font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-1.5px;font-weight:900}
   h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
     background-size:200% 100%;animation:shine 7s linear infinite}
@@ -81,11 +81,11 @@
   .hero p{max-width:860px;margin:14px auto 0;color:var(--muted);font-size:17px;line-height:1.65}
   .hero p strong{color:var(--text)}
   .hero-code{display:inline-block;margin-top:22px;text-align:left;font-family:var(--mono);font-size:13px;
-    background:rgba(2,6,16,.72);color:#c7d7f2;border:1px solid var(--line);border-radius:14px;
+    background:rgba(24,14,9,.82);color:#ffe8cf;border:1px solid var(--line);border-radius:14px;
     padding:16px 20px;line-height:1.7;box-shadow:var(--shadow);max-width:100%;overflow-x:auto}
-  body[data-theme="paper"] .hero-code{background:#0d1526;color:#c7d7f2}
+  body[data-theme="paper"] .hero-code{background:#2a1a10;color:#ffe8cf}
   .hero-code .k{color:var(--pink)} .hero-code .s{color:var(--green)}
-  .hero-code .f{color:var(--cyan)} .hero-code .n{color:var(--amber)} .hero-code .c{color:#5b6f8f}
+  .hero-code .f{color:var(--cyan)} .hero-code .n{color:var(--amber)}  .hero-code .c{color:#b99a7d}
   .caret{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 
@@ -109,7 +109,7 @@
     transition:transform .18s ease,border-color .18s ease}
   .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cyan) 55%,var(--line))}
   .card::after{content:"";position:absolute;inset:auto -30% -70% -30%;height:90px;
-    background:radial-gradient(closest-side,rgba(96,165,250,.28),transparent);pointer-events:none}
+    background:radial-gradient(closest-side,rgba(255,122,89,.28),transparent);pointer-events:none}
   .card .icon{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:1px}
   .value{margin-top:10px;font-size:32px;font-weight:850;letter-spacing:-.5px}
   .value.small{font-size:17px;font-weight:750;line-height:1.4;word-break:break-word}
@@ -146,17 +146,17 @@
     color:var(--cyan);border:1px solid var(--line);padding:4px 10px;border-radius:999px;margin-bottom:10px}
   .step h3{margin:0 0 8px;font-size:16px}
   .step p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
-  .box{margin-top:12px;padding:12px;border-radius:12px;background:rgba(2,6,16,.55);
+  .box{margin-top:12px;padding:12px;border-radius:12px;background:rgba(24,14,9,.62);
     border:1px solid var(--line);font-family:var(--mono);font-size:12px;line-height:1.6;
-    white-space:pre-wrap;word-break:break-word;color:#c7d7f2;min-height:44px}
-  body[data-theme="paper"] .box{background:#0d1526;color:#c7d7f2}
+    white-space:pre-wrap;word-break:break-word;color:#ffe8cf;min-height:44px}
+  body[data-theme="paper"] .box{background:#2a1a10;color:#ffe8cf}
 
   /* mask bar */
   .maskwrap{margin-top:14px}
   .maskbar{height:22px;border-radius:999px;overflow:hidden;border:1px solid var(--line);
-    display:flex;background:rgba(2,6,16,.55)}
-  .valid{background:linear-gradient(90deg,#059669,var(--green));height:100%;transition:width .45s ease}
-  .blocked{background:repeating-linear-gradient(45deg,#e11d48 0 10px,#fb7185 10px 20px);
+    display:flex;background:rgba(24,14,9,.62)}
+  .valid{background:linear-gradient(90deg,#059669,var(--valid));height:100%;transition:width .45s ease}
+  .blocked{background:repeating-linear-gradient(45deg,#991b1b 0 10px,var(--invalid) 10px 20px);
     height:100%;transition:width .45s ease}
   .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
   .dot{width:11px;height:11px;border-radius:999px;display:inline-block;margin-right:6px;vertical-align:middle}
@@ -188,7 +188,7 @@
   .concept{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
     padding:20px;box-shadow:var(--shadow)}
   .concept .glyph{font-family:var(--mono);font-size:13px;font-weight:800;padding:7px 11px;border-radius:10px;
-    display:inline-block;margin-bottom:12px;color:#06121f}
+    display:inline-block;margin-bottom:12px;color:#2a1608}
   .concept:nth-child(1) .glyph{background:linear-gradient(120deg,var(--cyan),var(--blue))}
   .concept:nth-child(2) .glyph{background:linear-gradient(120deg,var(--violet),var(--pink));color:#fff}
   .concept:nth-child(3) .glyph{background:linear-gradient(120deg,var(--green),var(--cyan))}
@@ -196,6 +196,33 @@
   .concept p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
   .concept code{font-family:var(--mono);font-size:12px;color:var(--cyan);
     background:var(--panel2);padding:1px 6px;border-radius:6px;border:1px solid var(--line)}
+
+
+  /* ---------- plain-language explainer ---------- */
+  .explain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  .explain-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .explain-card h3{margin:0 0 8px;font-size:16px}
+  .explain-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+  .analogy{margin-top:12px;padding:12px;border-left:4px solid var(--cyan);background:color-mix(in srgb,var(--cyan) 10%,transparent);border-radius:0 12px 12px 0;font-size:13.5px;line-height:1.6;color:var(--text)}
+  .token-legend-big{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+  .legend-chip{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border-radius:999px;font-weight:800;font-size:13.5px;border:1.5px solid}
+  .legend-chip.valid-chip{color:var(--valid);border-color:var(--valid);background:color-mix(in srgb,var(--valid) 12%,transparent)}
+  .legend-chip.invalid-chip{color:var(--invalid);border-color:var(--invalid);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--invalid) 16%,transparent) 0 8px,transparent 8px 16px)}
+  .example-steps{display:grid;gap:10px;margin-top:14px}
+  .example-step{display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;align-items:stretch;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .example-step .when{font-weight:850;line-height:1.4}
+  .example-step .when small{display:block;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.45}
+  .choice{border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.55}
+  .choice b{display:block;margin-bottom:7px}
+  .choice.allowed{border:1.5px solid var(--valid);background:color-mix(in srgb,var(--valid) 10%,transparent)}
+  .choice.denied{border:1.5px solid var(--invalid);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--invalid) 12%,transparent) 0 9px,transparent 9px 18px)}
+  .chip{display:inline-block;font-family:var(--mono);font-size:12px;padding:3px 8px;margin:2px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+  .chip.good{border-color:var(--valid);color:var(--valid);font-weight:800}
+  .chip.bad{border-color:var(--invalid);color:var(--invalid);text-decoration:line-through}
+  .glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;margin-top:16px}
+  .glossary div{border-top:1px solid var(--line);padding-top:10px}
+  .glossary dt{font-weight:850}.glossary dd{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+  @media (max-width:1100px){.explain-grid{grid-template-columns:1fr}.example-step{grid-template-columns:1fr}.glossary{grid-template-columns:1fr}}
 
   /* table */
   .tablewrap{overflow-x:auto}
@@ -242,6 +269,7 @@
     <nav aria-label="Secciones">
       <a href="#live">En vivo</a>
       <a href="#flow">Cómo funciona</a>
+      <a href="#explainer">Explícamelo fácil</a>
       <a href="#concepts">Conceptos</a>
       <a href="#results-section">Resultados</a>
     </nav>
@@ -252,10 +280,10 @@
 <div class="hero" id="top">
   <span class="eyebrow"><span class="pulse" aria-hidden="true"></span> LLM function calling · en vivo</span>
   <h1>Call Me <span class="grad">Maybe</span></h1>
-  <p>Un modelo pequeño (<strong>Qwen local vía llm_sdk</strong>) no «escribe JSON y reza»: en cada paso propone
-     <strong>logits</strong> para miles de tokens, una <strong>máscara</strong> construida desde el schema
-     <strong>Pydantic</strong> bloquea todo token que rompería la llamada, y solo sobrevive el mejor token válido.
-     El resultado: <strong>function_calls.json</strong> siempre bien formado, token a token.</p>
+  <p>Imagina que el modelo escribe una orden para una función, <strong>pieza a pieza</strong>. En cada paso sugiere
+     miles de piezas posibles y les pone nota. Una <strong>máscara</strong> —como una plantilla con huecos—
+     tapa todas las piezas que romperían el formato, y solo puede elegirse la mejor de las que quedan visibles.
+     Así, <strong>function_calls.json</strong> nace bien formado, sin tener que corregirlo después.</p>
   <div class="hero-code" aria-label="Ejemplo de llamada generada"><span class="c">// lo que el motor garantiza, token a token</span>
 { <span class="s">"name"</span>: <span class="f">"fn_add_numbers"</span>,
   <span class="s">"parameters"</span>: { <span class="s">"a"</span>: <span class="n">2</span>, <span class="s">"b"</span>: <span class="n">3</span> } } <span class="caret" aria-hidden="true"></span></div>
@@ -297,7 +325,7 @@
          aria-label="Diagrama de flujo: schema Pydantic, prompt, logits de Qwen, máscara de tokens válidos, token elegido y function_calls.json">
       <defs>
         <linearGradient id="wireGrad" x1="0" x2="1">
-          <stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>
+          <stop offset="0" stop-color="#ffb454"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#ff5d73"/>
         </linearGradient>
       </defs>
       <path class="wire" d="M196 84 H252 M428 84 H484 M660 84 H716 M892 84 H948"/>
@@ -350,15 +378,15 @@
       <article class="step">
         <div class="n">PASO 3</div>
         <h3>La máscara filtra</h3>
-        <p>Se bloquean los tokens que romperían el JSON o el schema. Lo que ves es el vocabulario, partido en dos.</p>
+        <p>Verde menta: piezas que pueden elegirse. Rojo rayado: piezas tapadas porque romperían el JSON o el schema.</p>
         <div class="maskwrap">
           <div class="maskbar" role="img" aria-label="Proporción de tokens válidos frente a bloqueados">
             <div id="maskValid" class="valid" style="width:0%"></div>
             <div id="maskBlocked" class="blocked" style="width:0%"></div>
           </div>
           <div class="legend">
-            <span><span class="dot" style="background:#34d399"></span><span id="validCount">0 válidos</span></span>
-            <span><span class="dot" style="background:#fb7185"></span><span id="blockedCount">0 bloqueados</span></span>
+            <span><span class="dot" style="background:var(--valid)"></span><span id="validCount">0 válidos</span></span>
+            <span><span class="dot" style="background:repeating-linear-gradient(45deg,#991b1b 0 3px,var(--invalid) 3px 6px)"></span><span id="blockedCount">0 bloqueados</span></span>
             <span id="totalCount">de 0</span>
           </div>
         </div>
@@ -388,13 +416,13 @@
           <div id="currentResult" class="v mono">-</div></div>
       </div>
       <div style="margin-top:18px">
-        <div class="label">Últimos tokens elegidos</div>
+        <div class="label">Últimos tokens elegidos (todos eran válidos ✓)</div>
         <div id="tokens" class="tokens" style="margin-top:10px"><div class="empty">Sin tokens todavía.</div></div>
         <div class="tok-legend" aria-label="Leyenda de tipos de token">
-          <span><span class="dot" style="background:#a78bfa"></span>nombre de función</span>
-          <span><span class="dot" style="background:#34d399"></span>número</span>
-          <span><span class="dot" style="background:#fbbf24"></span>string</span>
-          <span><span class="dot" style="background:#f472b6"></span>booleano</span>
+          <span><span class="dot" style="background:#ff9e7d"></span>nombre de función</span>
+          <span><span class="dot" style="background:var(--valid)"></span>número</span>
+          <span><span class="dot" style="background:#ffc857"></span>string</span>
+          <span><span class="dot" style="background:#ff5d73"></span>booleano</span>
         </div>
       </div>
     </section>
@@ -409,6 +437,73 @@
         <p id="ruleWhy" style="margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.55"></p></div>
     </section>
   </div>
+
+
+  <!-- plain-language explainer -->
+  <section class="panel" id="explainer" style="margin-top:14px" aria-label="Explicación sencilla de tokens válidos e inválidos">
+    <h2>Explícamelo fácil: ¿qué se está filtrando?</h2>
+    <p class="lede">No hace falta saber de inteligencia artificial. Piensa en un formulario que se rellena letra a letra:
+       el modelo propone, pero una plantilla impide escribir algo que no encaje en el hueco actual.</p>
+    <div class="token-legend-big" aria-label="Leyenda de colores usada en toda la página">
+      <span class="legend-chip valid-chip">✓ Verde menta = token válido: puede elegirse</span>
+      <span class="legend-chip invalid-chip">✕ Rojo rayado = token inválido: está tapado</span>
+    </div>
+    <div class="explain-grid">
+      <article class="explain-card">
+        <h3>1 · ¿Qué es un token?</h3>
+        <p>Una <strong>pieza de texto</strong>. Puede ser una palabra, parte de una palabra, un número, una comilla o una llave.
+           El modelo no escribe la respuesta entera de golpe: elige una pieza, luego otra, y así sucesivamente.</p>
+        <div class="analogy">Como construir con bloques: <span class="chip">fn_</span><span class="chip">add</span><span class="chip">2</span><span class="chip">}</span></div>
+      </article>
+      <article class="explain-card">
+        <h3>2 · ¿Qué son los logits?</h3>
+        <p>Las <strong>puntuaciones</strong> que el modelo da a cada posible siguiente pieza. Una nota alta significa
+           «esto me suena probable», no «esto es correcto». Sin filtro, podría ganar una pieza que inventa una función o rompe el JSON.</p>
+        <div class="analogy">Es una votación con notas: la más votada no siempre respeta las reglas del formulario.</div>
+      </article>
+      <article class="explain-card">
+        <h3>3 · ¿Qué hace la máscara?</h3>
+        <p>Antes de elegir, <strong>tapa las piezas prohibidas</strong> según el hueco actual: si toca un número, tapa letras;
+           si toca el nombre, solo deja nombres de funciones que existen. Después gana la pieza visible con mejor nota.</p>
+        <div class="analogy">La máscara no escribe por el modelo: solo le impide salirse del carril.</div>
+      </article>
+    </div>
+
+    <h3 style="margin:22px 0 4px;font-size:17px">Ejemplo paso a paso</h3>
+    <p class="lede" style="margin-bottom:4px">Queremos producir <span class="mono">{"name":"fn_add_numbers","parameters":{"a":2,"b":3}}</span>.
+       En cada hueco, la máscara deja unas piezas y tapa otras:</p>
+    <div class="example-steps">
+      <div class="example-step">
+        <div class="when">Hueco: nombre<small>Debe ser una función real del catálogo.</small></div>
+        <div class="choice allowed"><b>✓ Permitido</b><span class="chip good">fn_add_numbers</span><span class="chip good">fn_greet</span></div>
+        <div class="choice denied"><b>✕ Bloqueado</b><span class="chip bad">fn_inventada</span><span class="chip bad">123</span><span class="chip bad">hola</span></div>
+      </div>
+      <div class="example-step">
+        <div class="when">Hueco: parámetro «a»<small>El schema dice que «a» es un número.</small></div>
+        <div class="choice allowed"><b>✓ Permitido</b><span class="chip good">2</span><span class="chip good">-7</span><span class="chip good">3.5</span></div>
+        <div class="choice denied"><b>✕ Bloqueado</b><span class="chip bad">"dos"</span><span class="chip bad">true</span><span class="chip bad">}</span></div>
+      </div>
+      <div class="example-step">
+        <div class="when">Hueco: parámetro «b»<small>También debe ser un número; luego toca cerrar.</small></div>
+        <div class="choice allowed"><b>✓ Permitido</b><span class="chip good">3</span><span class="chip good">0</span><span class="chip good">42</span></div>
+        <div class="choice denied"><b>✕ Bloqueado</b><span class="chip bad">"tres"</span><span class="chip bad">fn_add</span><span class="chip bad">,</span></div>
+      </div>
+      <div class="example-step">
+        <div class="when">Hueco: cierre<small>Ya están todos los datos; solo falta cerrar bien.</small></div>
+        <div class="choice allowed"><b>✓ Permitido</b><span class="chip good">}}</span></div>
+        <div class="choice denied"><b>✕ Bloqueado</b><span class="chip bad">"extra":1</span><span class="chip bad">y además…</span></div>
+      </div>
+    </div>
+
+    <dl class="glossary" aria-label="Glosario breve">
+      <div><dt>Token</dt><dd>Pieza de texto que el modelo elige en cada paso.</dd></div>
+      <div><dt>Logits</dt><dd>Notas de probabilidad para cada pieza posible; aún no son la elección.</dd></div>
+      <div><dt>Máscara</dt><dd>Filtro que tapa las piezas que romperían el formato o el schema.</dd></div>
+      <div><dt>Schema (Pydantic)</dt><dd>La plantilla: qué funciones existen y qué tipo de dato acepta cada parámetro.</dd></div>
+      <div><dt>JSON</dt><dd>El formato ordenado de la orden final, con nombres y valores entre llaves.</dd></div>
+      <div><dt>Constrained decoding</dt><dd>Generar paso a paso con reglas que impiden salirse del formato permitido.</dd></div>
+    </dl>
+  </section>
 
   <!-- concepts -->
   <section id="concepts" aria-label="Conceptos clave">
