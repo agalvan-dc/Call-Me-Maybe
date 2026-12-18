@@ -27,6 +27,7 @@
 - [How It Works](#how-it-works)
 - [Usage](#usage)
 - [Parallel Multi-Model Runs](#parallel-multi-model-runs)
+- [Dashboard](#dashboard)
 - [Output](#output)
 - [Project Layout](#project-layout)
 - [Testing](#testing)
@@ -40,7 +41,7 @@
 
 Small models (the default here is **`Qwen/Qwen3-0.6B`**) are notoriously unreliable at emitting strict JSON: a missing quote or an invented parameter name breaks the whole output. Instead of generating freely and parsing afterwards, this project intervenes **during generation**: at each step it looks at the model's **logits**, computes the set of tokens that keep the output compatible with the **JSON structure and the function schema**, masks out everything else, and only then picks the next token. The result is valid by construction.
 
-Inputs are validated up front with **Pydantic**, the model is accessed through the public API of the bundled **`llm_sdk`**, and results are written to JSON and shown live in a small **dashboard**.
+Inputs are validated up front with **Pydantic**, the model is accessed through the public API of the bundled **`llm_sdk`**, and results are written to JSON and shown live in a visual **dashboard** that explains the masking in plain language (see [Dashboard](#dashboard)).
 
 ## How It Works
 
@@ -100,6 +101,20 @@ Passing several models with `--models` can execute them in **parallel threads** 
 make run ARGS="--models Qwen/Qwen3-0.6B,Qwen/Qwen2.5-0.5B-Instruct --parallel"
 ```
 
+## Dashboard
+
+`make run` also starts the live dashboard at `http://localhost:8000` (opened automatically via `open_dashboard.sh`). It is a single self-contained page (`src/dashboard.html`, no external dependencies) in a warm **amber/coral on graphite** palette, with a **paper** theme toggle for a light cream variant.
+
+The dashboard is designed to be readable without a machine-learning background:
+
+- **Plain-language explainer** — a hero and an *"Explícamelo fácil"* section explain, in everyday terms, that the model writes the function call piece by piece, scores every possible next piece (the **logits**), and a mask covers the pieces that would break the JSON/schema format.
+- **Consistent colour legend** — everywhere on the page, **mint green ✓ = valid token** (allowed next piece) and **red hatched ✕ = invalid/blocked token** (covered by the mask). The live mask bar and the chosen-token chips use the same code.
+- **Worked example** — `fn_add_numbers` with `a = 2`, `b = 3`, step by step: at each slot (function name, parameter `a`, parameter `b`, closing) the allowed chips are shown in green next to the blocked ones in red hatched strikethrough.
+- **Glossary** — token, logits, mask, schema/Pydantic, JSON and constrained decoding, defined in one line each.
+- **Live view** — status cards, an animated flow diagram (Schema → Prompt → Logits → Mask → Output), the generation pipeline with the valid-vs-blocked mask bar, chosen tokens, current JSON, the rule being applied and the results table.
+
+Under the hood nothing changed: the page polls `GET /state` every **500 ms**, uses `POST /select` to switch the detailed view between models in parallel runs, and keeps the theme toggle. See [`docs/gui.md`](docs/gui.md) for the full tour.
+
 ## Output
 
 Each entry in `data/output/function_calls.json` contains:
@@ -118,7 +133,7 @@ The GUI dashboard shows the same result live while generation runs.
 | Path | Contents |
 |---|---|
 | `call-me-maybe.py` | Entry point |
-| `src/` | Engine source code |
+| `src/` | Engine source code, including `dashboard.py` / `dashboard.html` (live dashboard) |
 | `llm_sdk/` | Model access layer (public API used by the engine) |
 | `data/` | Input definitions/prompts and generated output |
 | `docs/` | Detailed documentation (see below) |
@@ -139,7 +154,7 @@ Detailed documentation lives in [`docs/`](docs/README.md):
 - [`docs/overview.md`](docs/overview.md) — project overview
 - [`docs/architecture.md`](docs/architecture.md) — architecture
 - [`docs/constrained-decoding.md`](docs/constrained-decoding.md) — how the token masking works
-- [`docs/gui.md`](docs/gui.md) — the dashboard
+- [`docs/gui.md`](docs/gui.md) — the dashboard: palette, plain-language token explainer and live view
 - [`docs/data-and-cli.md`](docs/data-and-cli.md) — data formats and CLI options
 - [`docs/development.md`](docs/development.md) — development guide
 - [`docs/improvements.md`](docs/improvements.md) — 7 implemented improvement recommendations
